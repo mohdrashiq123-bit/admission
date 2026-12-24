@@ -25,12 +25,12 @@ export function CollegeCrest({
     >
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0e4332" />
-          <stop offset="100%" stopColor="#082b1f" />
+          <stop offset="0%" stopColor="#3d2280" />
+          <stop offset="100%" stopColor="#160c39" />
         </linearGradient>
         <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#dfba44" />
-          <stop offset="100%" stopColor="#c49230" />
+          <stop offset="0%" stopColor="#00d4c7" />
+          <stop offset="100%" stopColor="#008a82" />
         </linearGradient>
       </defs>
 
@@ -45,7 +45,7 @@ export function CollegeCrest({
           <path
             d="M50 12 L82 20 L82 52 C82 70 67 83 50 88 C33 83 18 70 18 52 L18 20 Z"
             fill="none"
-            stroke="rgba(212,174,102,0.35)"
+            stroke="rgba(0,179,169,0.45)"
             strokeWidth="0.6"
           />
         </>
@@ -66,7 +66,7 @@ export function CollegeCrest({
             cy="50"
             r="40"
             fill="none"
-            stroke="rgba(212,174,102,0.35)"
+            stroke="rgba(0,179,169,0.45)"
             strokeWidth="0.6"
           />
         </>
@@ -83,7 +83,7 @@ export function CollegeCrest({
           <path
             d="M50 12 L82 31 L82 69 L50 88 L18 69 L18 31 Z"
             fill="none"
-            stroke="rgba(212,174,102,0.35)"
+            stroke="rgba(0,179,169,0.45)"
             strokeWidth="0.6"
           />
         </>
@@ -100,7 +100,7 @@ export function CollegeCrest({
           <path
             d="M50 14 L86 50 L50 86 L14 50 Z"
             fill="none"
-            stroke="rgba(212,174,102,0.35)"
+            stroke="rgba(0,179,169,0.45)"
             strokeWidth="0.6"
           />
         </>
@@ -119,7 +119,7 @@ export function CollegeCrest({
         y="56"
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#f4f8f4"
+        fill="#fbfaff"
         fontFamily="var(--font-display, Fraunces, Georgia, serif)"
         fontSize={fontSize}
         fontWeight="600"
@@ -141,7 +141,7 @@ export function CollegeCrest({
         x="50"
         y="82"
         textAnchor="middle"
-        fill="rgba(244,248,244,0.7)"
+        fill="rgba(251,250,255,0.75)"
         fontFamily="var(--font-sans, Manrope, sans-serif)"
         fontSize="6"
         letterSpacing="0.36em"

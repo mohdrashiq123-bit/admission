@@ -17,9 +17,9 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           padding: "72px",
           background:
-            "radial-gradient(800px 500px at 80% -10%, rgba(239,118,94,0.22), transparent 60%), radial-gradient(700px 500px at -10% 0%, rgba(18,59,93,0.18), transparent 60%), #f3f7fb",
+            "radial-gradient(800px 500px at 80% -10%, rgba(0,179,169,0.2), transparent 60%), radial-gradient(700px 500px at -10% 0%, rgba(52,28,109,0.16), transparent 60%), #fbfaff",
           fontFamily: "Georgia, serif",
-          color: "#123b5d",
+          color: "#341c6d",
           position: "relative",
         }}
       >
@@ -31,11 +31,11 @@ export default async function OpenGraphImage() {
             fontSize: 22,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: "#b84d3b",
+            color: "#008a82",
             fontWeight: 600,
           }}
         >
-          <span style={{ width: 56, height: 1, background: "#ef765e" }} />
+          <span style={{ width: 56, height: 1, background: "#00b3a9" }} />
           {SITE.shortName}
         </div>
 
@@ -52,7 +52,7 @@ export default async function OpenGraphImage() {
           <span>The right university</span>
           <span>
             starts with{" "}
-            <i style={{ color: "#123b5d" }}>the right counsel.</i>
+            <i style={{ color: "#008a82" }}>the right counsel.</i>
           </span>
         </div>
 
@@ -60,7 +60,7 @@ export default async function OpenGraphImage() {
           style={{
             marginTop: 60,
             fontFamily: "system-ui, sans-serif",
-            color: "#354b5e",
+            color: "#4c4277",
             fontSize: 28,
             maxWidth: 920,
             lineHeight: 1.4,
@@ -80,14 +80,14 @@ export default async function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 22,
-            color: "#6a6855",
+            color: "#7c73a3",
             fontFamily: "system-ui, sans-serif",
             fontWeight: 600,
             letterSpacing: 2,
           }}
         >
           <span>UPES · UTTARANCHAL UNIVERSITY</span>
-          <span style={{ color: "#123b5d" }}>admissiondesk.in</span>
+          <span style={{ color: "#341c6d" }}>admissiondesk.in</span>
         </div>
       </div>
     ),

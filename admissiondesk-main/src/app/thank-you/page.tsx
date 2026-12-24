@@ -54,11 +54,11 @@ const variants = {
     path: "/",
     logo: null,
     image: null as string | null,
-    bg: "bg-[#f4f8f4]",
-    ink: "text-[#082b1f]",
-    accent: "text-[#926c18]",
-    button: "bg-[#0e4332] hover:bg-[#082b1f] text-white",
-    border: "border-[#c49230]",
+    bg: "bg-[#fbfaff]",
+    ink: "text-[#231848]",
+    accent: "text-[#008a82]",
+    button: "bg-[#341c6d] hover:bg-[#241252] text-white",
+    border: "border-[#00b3a9]",
   },
 } as const;
 
@@ -108,7 +108,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
             Thank you.
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-8 text-slate-600 sm:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-8 text-[color:var(--ink-soft)] sm:text-lg">
             A senior counsellor will contact you shortly.
           </p>
         </div>

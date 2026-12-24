@@ -6,8 +6,11 @@ import { WhatsAppIcon } from "./icons/WhatsAppIcon";
 export function CTABand() {
   return (
     <section className="section-dark">
-      <div className="container-x py-10 md:py-16 lg:py-20 relative z-10 text-center">
-        <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[1.08] text-[color:var(--ivory)] max-w-3xl mx-auto">
+      {/* Teal accent sweep */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--gold)] to-transparent" />
+      <div className="container-x py-12 md:py-16 lg:py-20 relative z-10 text-center">
+        <p className="eyebrow justify-center text-[color:var(--gold-soft)]">Free · No obligation</p>
+        <h2 className="font-display mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[1.08] text-[color:var(--ivory)] max-w-3xl mx-auto">
           Still confused?{" "}
           <span className="font-italic-serif text-[color:var(--gold-soft)]">
             Let&apos;s talk.
