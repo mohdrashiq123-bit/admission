@@ -14,7 +14,6 @@ type HeaderLink = {
 };
 
 type HeaderProps = {
-  phone?: string;
   whatsapp?: string;
   applyLabel?: string;
   navLinks?: HeaderLink[];
@@ -36,12 +35,7 @@ const DEFAULT_NAV_LINKS: HeaderLink[] = [
   },
 ];
 
-function cleanPhone(phone: string) {
-  return phone.replace(/[^+\d]/g, "");
-}
-
 export function Header({
-  phone = SITE.phone,
   whatsapp = SITE.whatsapp,
   applyLabel = CTA_BOOK_COUNSELLING,
   navLinks = DEFAULT_NAV_LINKS,
@@ -67,42 +61,34 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Top bar */}
-      <div className="hidden bg-[color:var(--forest-deep)] text-[color:var(--ivory)] text-xs">
-        <div className="container-x flex items-center justify-between py-2">
-          <p className="hidden md:block opacity-75">
-            Counselling is available for selected universities. Talk to a
-            counsellor today — no fees.
+      {/* Top bar — disclaimer */}
+      <div
+        role="note"
+        aria-label="Website disclaimer"
+        className="bg-[color:var(--forest-deep)] text-[color:var(--ivory)] border-b border-[rgba(0,179,169,0.3)]"
+      >
+        <div className="container-x flex items-center justify-center gap-2 py-1.5 sm:py-2 text-center">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="hidden sm:block flex-none text-[color:var(--gold-soft)]"
+            aria-hidden
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <p className="max-w-4xl text-[10.5px] leading-relaxed sm:text-[11.5px]">
+            <strong className="font-semibold text-white">AdmissionDesk</strong>
+            {" "}is an authorised admission partner &amp; independent
+            consultancy. This is not the official website of Graphic Era,
+            UPES, or any listed university.
           </p>
-          <p className="md:hidden opacity-75">
-            Admissions open · Free counselling
-          </p>
-          <div className="flex items-center gap-3 text-[color:var(--ivory)]/80">
-            {/* Mobile: phone icon only */}
-            <a
-              href={`tel:${cleanPhone(phone)}`}
-              className="sm:hidden hover:text-[color:var(--gold-soft)] transition-colors"
-              aria-label={`Call ${phone}`}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.06 6.06l1.14-1.14a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </a>
-            {/* Tablet+: full number */}
-            <a
-              href={`tel:${cleanPhone(phone)}`}
-              className="hidden sm:inline hover:text-[color:var(--gold-soft)] transition-colors"
-            >
-              {phone}
-            </a>
-            <span className="hidden sm:inline opacity-20">|</span>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="hidden md:inline hover:text-[color:var(--gold-soft)] transition-colors"
-            >
-              {SITE.email}
-            </a>
-          </div>
         </div>
       </div>
 

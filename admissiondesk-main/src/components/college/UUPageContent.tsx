@@ -41,7 +41,6 @@ export function UUPageContent() {
   return (
     <div className="uu-root uu2-root">
       <Header
-        phone={PAGE_CONTACTS.uttaranchal.phone}
         whatsapp={PAGE_CONTACTS.uttaranchal.whatsapp}
         applyLabel={CTA_BOOK_COUNSELLING}
       />
