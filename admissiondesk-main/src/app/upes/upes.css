@@ -1890,3 +1890,655 @@ body:has(.upes-root)::before {
     padding: 1.25rem;
   }
 }
+
+/* =========================================================
+   REFERENCE LAYOUT REFRESH — badge, trust notice, ranks,
+   edge gallery, programme table, course cards, exams,
+   scholarship badges, placement metrics, brand marquee
+   ========================================================= */
+
+.upes-root {
+  --upes-rule: #e5e9f0;
+}
+
+/* Hero badge pulsing dot */
+.upes-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--upes-yellow);
+  box-shadow: 0 0 0 0 rgba(239, 118, 94, 0.6);
+  animation: upes-pulse 1.8s ease-out infinite;
+  flex: none;
+}
+
+@keyframes upes-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 118, 94, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(239, 118, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 118, 94, 0); }
+}
+
+/* Trust / partnership notice — FCP disclaimer in hero */
+.upes-notice {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  max-width: 640px;
+  margin-top: 1.8rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  font-family: "Roboto", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.upes-notice strong {
+  color: #ffd0c2;
+}
+
+.upes-notice-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--upes-yellow);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-family: Georgia, serif;
+}
+
+/* "Admission Counselling Partner" label */
+.upes-hero-label {
+  margin-top: 1.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Enquire form card inside the hero */
+.upes-hero-form-card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  padding: 2.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.42);
+  color: var(--upes-text);
+}
+
+.upes-hero-form-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 2rem;
+  right: 2rem;
+  height: 4px;
+  background: var(--upes-yellow);
+  border-radius: 0 0 10px 10px;
+}
+
+.upes-form-kicker {
+  margin-top: 0.4rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--upes-muted);
+}
+
+.upes-form-required {
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--upes-muted);
+}
+
+/* Disclaimer shown inside forms, above the submit button */
+.upes-form-disclaimer {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--upes-muted);
+  background: #f5f7fa;
+  border: 1px solid #e5e9f0;
+  border-left: 3px solid var(--upes-yellow);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+}
+
+.upes-form-disclaimer strong {
+  color: var(--upes-navy);
+}
+
+/* NIRF rankings strip */
+.upes-ranks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #e5e9f0;
+  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(7, 26, 69, 0.08);
+}
+
+@media (min-width: 640px) {
+  .upes-ranks { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .upes-ranks { grid-template-columns: repeat(6, 1fr); }
+}
+
+.upes-rank {
+  background: #fff;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.upes-rank:hover { background: #fffaf0; }
+
+.upes-rank-val {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--upes-navy);
+}
+
+.upes-rank-val--sm {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  padding-top: 0.55rem;
+}
+
+.upes-rank-label {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--upes-muted);
+}
+
+/* The UPES Edge — gallery */
+.upes-edge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .upes-edge-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.upes-edge-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 16px 40px rgba(7, 26, 69, 0.14);
+}
+
+.upes-edge-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.upes-edge-card:hover img { transform: scale(1.05); }
+
+.upes-edge-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.4rem 1.1rem 0.95rem;
+  background: linear-gradient(transparent, rgba(3, 13, 38, 0.88));
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.upes-edge-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .upes-edge-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+.upes-edge-stat {
+  background: #f5f7fa;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+  padding: 1.4rem 1.4rem 1.3rem;
+}
+
+.upes-edge-stat b {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--upes-navy);
+}
+
+.upes-edge-stat span {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--upes-muted);
+}
+
+/* Programme comparison table */
+.upes-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 14px;
+  padding: 0.4rem 1.5rem 0.9rem;
+  box-shadow: 0 16px 40px rgba(7, 26, 69, 0.07);
+}
+
+.upes-prog-table {
+  min-width: 820px;
+}
+
+.upes-course-name {
+  font-weight: 700;
+  color: var(--upes-navy);
+}
+
+.upes-course-sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--upes-muted);
+}
+
+.upes-table-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  background: var(--upes-navy);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.52rem 0.95rem;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.upes-table-btn:hover {
+  background: var(--upes-navy-deep);
+  transform: translateY(-1px);
+}
+
+/* Course-wise eligibility cards */
+.upes-course-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 700px) {
+  .upes-course-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .upes-course-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.upes-course-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 14px;
+  padding: 1.6rem 1.6rem 1.5rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.upes-course-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--upes-yellow);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.upes-course-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffd2c6;
+  box-shadow: 0 18px 44px rgba(7, 26, 69, 0.12);
+}
+
+.upes-course-card:hover::before { opacity: 1; }
+
+.upes-course-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--upes-navy);
+}
+
+.upes-course-desc {
+  margin-top: 0.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.upes-meta {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.05rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed #e5e9f0;
+}
+
+.upes-meta-row {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.upes-meta-row b {
+  flex: none;
+  width: 76px;
+  padding-top: 0.1rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--upes-navy);
+}
+
+.upes-meta-row span {
+  font-family: "Roboto", sans-serif;
+  color: #4b5563;
+}
+
+.upes-course-link {
+  display: inline-flex;
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--upes-navy);
+  transition: color 0.2s ease, letter-spacing 0.2s ease;
+}
+
+.upes-course-link:hover {
+  color: var(--upes-yellow);
+  letter-spacing: 0.04em;
+}
+
+/* Entrance exams */
+.upes-exam-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .upes-exam-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.upes-exam-card {
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 14px;
+  padding: 1.6rem;
+}
+
+.upes-exam-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--upes-navy);
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+}
+
+.upes-exam-tag--alt { background: var(--upes-yellow); }
+
+.upes-exam-title {
+  margin-top: 0.95rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--upes-navy);
+}
+
+.upes-exam-text {
+  margin-top: 0.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.upes-exam-wide {
+  grid-column: 1 / -1;
+  background:
+    radial-gradient(600px 240px at 90% 0%, rgba(239, 118, 94, 0.25), transparent 60%),
+    linear-gradient(135deg, #0b1f52 0%, #123b5d 100%);
+  border: 0;
+  color: #fff;
+}
+
+.upes-exam-wide .upes-exam-title { color: #fff; }
+.upes-exam-wide .upes-exam-text { color: rgba(255, 255, 255, 0.85); }
+
+.upes-exam-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .upes-exam-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.upes-exam-list li {
+  list-style: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 0.75rem 0.95rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.upes-exam-list li b {
+  display: block;
+  color: #ffd0c2;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.upes-exam-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.3rem;
+  background: #fff;
+  color: var(--upes-navy);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.7rem 1.3rem;
+  border-radius: 7px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upes-exam-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+/* Scholarship badge + important notice */
+.upes-scholar-badge {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--upes-navy);
+}
+
+.upes-notice-box {
+  margin-top: 2.2rem;
+  background: #fff7f4;
+  border: 1px solid #ffd2c6;
+  border-left: 4px solid var(--upes-yellow);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.87rem;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.upes-notice-box strong { color: var(--upes-navy); }
+
+/* Placement milestones */
+.upes-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .upes-metrics { grid-template-columns: repeat(4, 1fr); }
+}
+
+.upes-metric {
+  background: #f5f7fa;
+  border: 1px solid #e5e9f0;
+  border-radius: 14px;
+  padding: 1.7rem 1.2rem;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upes-metric:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(7, 26, 69, 0.1);
+}
+
+.upes-metric-val {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--upes-navy);
+}
+
+.upes-metric-label {
+  margin-top: 0.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--upes-muted);
+}
+
+/* Brand marquee — "Hired by top global brands" */
+.upes-brands {
+  overflow: hidden;
+  margin-top: 2.4rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.upes-brands-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: upes-marquee 30s linear infinite;
+}
+
+.upes-brands:hover .upes-brands-track {
+  animation-play-state: paused;
+}
+
+@keyframes upes-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.upes-brand-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #344054;
+  box-shadow: 0 6px 16px rgba(7, 26, 69, 0.05);
+}
+
+.upes-brand-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--upes-yellow);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upes-brands-track { animation: none; }
+  .upes-badge-dot { animation: none; }
+}
+
+/* Mobile adjustments for the refresh */
+@media (max-width: 767px) {
+  .upes-hero-form-card { padding: 1.6rem; }
+  .upes-notice { margin-top: 1.4rem; padding: 0.9rem 1rem; }
+  .upes-table-wrap { padding: 0.2rem 1rem 0.8rem; border-radius: 10px; }
+  .upes-rank { padding: 1.2rem 0.7rem; }
+  .upes-edge-card { aspect-ratio: 16 / 10; }
+}

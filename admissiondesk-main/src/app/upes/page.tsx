@@ -7,1224 +7,858 @@ import { ThemedLeadForm } from "@/components/college/ThemedLeadForm";
 import { HomeLeadPopup } from "@/components/HomeLeadPopup";
 
 export const metadata: Metadata = {
-  title: "UPES Dehradun: Courses, Fees, Admission & Placements",
+  title: "UPES Dehradun Admissions 2027 | Courses, Fees & Placements",
   description:
-    "Explore UPES Dehradun courses, fees, scholarships, admission process, placements and career opportunities. Get expert admission counselling from Admission Desk.",
+    "Explore UPES Dehradun courses, fees, scholarships, entrance exams, admission process and placements. Get free admission counselling from Admission Desk.",
   alternates: {
     canonical: "/upes",
   },
 };
 
+/* NIRF rankings as published by the university */
+const RANKS = [
+  { val: "#18", label: "NIRF Law (All India)" },
+  { val: "#36", label: "NIRF Management" },
+  { val: "#43", label: "NIRF Engineering" },
+  { val: "#45", label: "NIRF University Category" },
+  { val: "#45", label: "NIRF Research Category" },
+  { val: "Band 11–50", label: "NIRF Innovation Category", small: true },
+];
+
+/* Programme comparison table — course, specialisations, fees, eligibility, session */
+const PROGRAM_ROWS: Array<[string, string, string, string, string]> = [
+  [
+    "B.Tech CSE",
+    "AI & ML, Cloud Computing, Cyber Security, Full Stack",
+    "₹16.5 – 20.2 Lakhs",
+    "10+2 with 50% + UPESEAT / JEE",
+    "Application Open 2027",
+  ],
+  [
+    "B.Sc & BCA",
+    "Data Science, Gaming & Graphics, IT Infrastructure",
+    "₹3.8 – 4.5 Lakhs",
+    "10+2 with 50% marks",
+    "Application Open 2027",
+  ],
+  [
+    "M.Tech & MCA",
+    "Advanced Computing & Software Engineering",
+    "₹4.2 – 5.5 Lakhs",
+    "BE / B.Tech / Graduation with 60%",
+    "Batch June 2027",
+  ],
+  [
+    "MBA",
+    "Logistics, Supply Chain, Analytics, International Business",
+    "Contact Us",
+    "Graduation with 50% + CAT / MAT / CMAT / UPESMET",
+    "Admissions Open",
+  ],
+  [
+    "BBA & B.Com",
+    "Digital Marketing, Financial Analysis, ACCA / CMA",
+    "Contact Us",
+    "10+2 with 50% (any stream)",
+    "Admissions Open",
+  ],
+  [
+    "Integrated",
+    "5-Year Integrated BBA+MBA / B.Com+MBA programmes",
+    "Contact Us",
+    "10+2 with 50%",
+    "Admissions Open",
+  ],
+  [
+    "Integrated Law",
+    "BA LLB (Hons.), BBA LLB (Hons.) — 5 Years",
+    "Contact Us",
+    "10+2 with 50% + CLAT / LSAT / ULSAT",
+    "Admissions Open",
+  ],
+  [
+    "LLB & LLM",
+    "Post-graduate & advanced legal specialisations",
+    "Contact Us",
+    "Graduation with 50% + CLAT PG",
+    "Admissions Open",
+  ],
+  [
+    "B.Des",
+    "User Experience, Product, Interaction, Graphic Design",
+    "Contact Us",
+    "10+2 + Portfolio · UCEED / UPESDAT",
+    "Admissions Open",
+  ],
+  [
+    "M.Des",
+    "Master of Design specialisations",
+    "Contact Us",
+    "Graduation + Portfolio · UCEED / UPESDAT",
+    "Admissions Open",
+  ],
+  [
+    "B.Tech Core",
+    "Aerospace, Mechanical, Civil, Chemical, Petroleum",
+    "Contact Us",
+    "10+2 with PCM (50%) + JEE / UPESEAT",
+    "Admissions Open",
+  ],
+  [
+    "M.Tech & M.Sc",
+    "Advanced Energy, Sustainability & Technology",
+    "Contact Us",
+    "BE / B.Tech with 60%",
+    "Admissions Open",
+  ],
+  [
+    "UG Programmes",
+    "BA & B.Sc (Hons.) in Economics, Psychology, Media",
+    "Contact Us",
+    "10+2 with 50% · CUET / Merit",
+    "Admissions Open",
+  ],
+  [
+    "PG Programmes",
+    "MA in Arts & Social Science specialisations",
+    "Contact Us",
+    "Graduation with 50% · Merit",
+    "Admissions Open",
+  ],
+  [
+    "Pharmacy",
+    "B.Pharm — Foundation in Pharmaceutical Sciences",
+    "Contact Us",
+    "10+2 with PCB (50%) + GPAT / Merit",
+    "Admissions Open",
+  ],
+  [
+    "B.Sc & B.Tech",
+    "Biotech, Food Tech, Biomedical & Life Sciences",
+    "Contact Us",
+    "10+2 with PCB / PCM (50%)",
+    "Admissions Open",
+  ],
+  [
+    "M.Sc Programmes",
+    "Advancements in Healthcare & Biology",
+    "Contact Us",
+    "B.Sc with 50% · Merit",
+    "Admissions Open",
+  ],
+];
+
+/* Course-wise eligibility & fee cards */
+const COURSE_CARDS = [
+  {
+    title: "B.Tech Computer Science (CSE)",
+    desc: "Specialised CSE tracks in Cloud Computing, AI & Machine Learning, Cyber Security and Big Data at the School of Computer Science.",
+    eligibility: "10+2 with Physics, Chemistry & Maths (min 50–60%). JEE Main / UPESEAT preferred.",
+    duration: "4 Years",
+    fee: "₹12.5 – 18.2 Lakhs (total)",
+  },
+  {
+    title: "B.Tech Engineering",
+    desc: "Core engineering fields including Aerospace, Automotive, Chemical, Mechanical and Petroleum Engineering.",
+    eligibility: "10+2 with PCM (min 50%). Board merit / JEE Main selection.",
+    duration: "4 Years",
+    fee: "₹9.8 – 14.5 Lakhs (total)",
+  },
+  {
+    title: "MBA Programmes",
+    desc: "Specialised MBAs in Oil & Gas, Power Management, Logistics & Supply Chain, Aviation Management and Business Analytics.",
+    eligibility: "Graduation with minimum 50%. CAT / MAT / CMAT or UPESMET scores.",
+    duration: "2 Years",
+    fee: "₹8.50 – 12.40 Lakhs (total)",
+  },
+  {
+    title: "BBA & B.Com (Hons)",
+    desc: "Designed for business careers with a focus on entrepreneurship, marketing, finance and foreign trade.",
+    eligibility: "10+2 in any stream (min 50%). Merit-based selection.",
+    duration: "3 Years",
+    fee: "₹6.20 – 8.80 Lakhs (total)",
+  },
+  {
+    title: "BCA Computing Programmes",
+    desc: "Offered in association with Oracle across AI & ML, Data Science, Cyber Security and Cloud DevOps.",
+    eligibility: "10+2 ≥ 50% with Maths / CS / IT / IP.",
+    duration: "3 Years (3+1 Hons.)",
+    fee: "₹6.28 Lakhs (total)",
+  },
+  {
+    title: "B.Des & M.Des Design",
+    desc: "Specialisations in Product Design, Transportation Design, Graphic Design and Interaction Design at the School of Design.",
+    eligibility: "10+2 with portfolio review. UCEED or UPESDAT preferred.",
+    duration: "4 Years (B.Des) / 2 Years (M.Des)",
+    fee: "₹9.50 – 14.20 Lakhs (total)",
+  },
+  {
+    title: "School of Law (BA LLB / BBA LLB)",
+    desc: "BCI approved, with focus on Corporate Law, Intellectual Property, Energy Law and Cyber Law plus court internship training.",
+    eligibility: "10+2 with minimum 50%. CLAT / LSAT or ULSAT preferred.",
+    duration: "5 Years",
+    fee: "₹8.80 – 11.50 Lakhs (total)",
+  },
+];
+
+const SCHOLARSHIPS = [
+  {
+    title: "Academic & Exam Merit",
+    badge: "10% – 100%",
+    note: "Tuition scholarships from 10% up to 30% based on Class 12 aggregate. Up to 100% tuition waiver for ≥ 95.01 percentile in JEE Main or CUET.",
+  },
+  {
+    title: "Girl Student Merit Support",
+    badge: "Up to 30%",
+    note: "Special consideration across all score bands — 10% to 30% tuition fee scholarship starting from 60% aggregate in Class 12.",
+  },
+  {
+    title: "Uttarakhand Domicile Quota",
+    badge: "25% per Semester",
+    note: "25% seat reservation plus a continuous 25% tuition fee concession per semester for permanent residents with a valid domicile certificate.",
+  },
+  {
+    title: "Merit Renewal (2nd Year Onwards)",
+    badge: "Up to 20%",
+    note: "Top 10% students in each programme receive a 10–20% tuition waiver, subject to maintaining 8.5+ CGPA and 75% attendance.",
+  },
+];
+
+const BRANDS = [
+  "Amazon",
+  "Microsoft",
+  "Accenture",
+  "Infosys",
+  "IBM",
+  "Adobe",
+  "Wipro",
+  "TCS",
+];
+
+const FAQS: Array<[string, string]> = [
+  [
+    "Is UPES Dehradun admission open for 2027–28?",
+    "Yes — admission enquiries for the 2027–28 session at UPES Dehradun are open. Register your interest on this page and a senior counsellor from Admission Desk will contact you with course options, eligibility, fees and application steps. Applying early is recommended, as seats in popular branches like B.Tech CSE and MBA fill quickly.",
+  ],
+  [
+    "Is AdmissionDesk the official website of UPES?",
+    "No. AdmissionDesk is an authorised admission partner and independent consultancy. This is not the official website of UPES or any listed university. We provide free counselling and application assistance; final admission is subject to the university's official eligibility criteria, merit list, documentation and seat availability.",
+  ],
+  [
+    "How can I apply for admission to UPES?",
+    "Choose your programme on this page, check the eligibility criteria, then submit the enquiry form above. A counsellor will walk you through the application process, documents and entrance test options for your programme.",
+  ],
+  [
+    "What are the eligibility criteria for UPES programmes?",
+    "Eligibility varies by programme. Most UG programmes need 10+2 with 50% marks; B.Tech needs PCM with JEE Main / UPESEAT; MBA needs graduation with 50% plus CAT / MAT / CMAT / UPESMET; Law needs 10+2 with 50% plus CLAT / LSAT / ULSAT. Check the course table above for programme-wise criteria.",
+  ],
+  [
+    "Does UPES accept JEE Main and CUET scores?",
+    "Yes. JEE Main scores are accepted for B.Tech admissions and unlock premium merit-based scholarships. CUET (UG) is accepted for undergraduate admissions across BBA, BCA, B.Com and B.Sc streams. UPES also conducts its own entrance tests — UPESEAT, UPESMET and ULSAT.",
+  ],
+  [
+    "What is the fee for B.Tech CSE at UPES Dehradun?",
+    "The total tuition fee for B.Tech CSE typically ranges between ₹12.5 Lakhs and ₹18.2 Lakhs for the complete course duration, depending on the specialisation and eligible merit scholarships. Speak with a counsellor for the exact current fee structure.",
+  ],
+  [
+    "Does UPES offer scholarships?",
+    "Yes. Scholarship opportunities include academic merit (10–30%, up to 100% for top JEE Main / CUET percentiles), girl student support, an Uttarakhand domicile quota of 25% per semester, and merit renewals of up to 20% in later years subject to CGPA and attendance criteria.",
+  ],
+  [
+    "What is the placement record at UPES?",
+    "As published by the university, the highest package recorded is ₹1.3 Cr, with the top 10% of students averaging ₹17.4 LPA. Graduates have been recruited by global brands including Amazon, Microsoft, Accenture, Infosys and IBM. Outcomes vary by programme and individual candidate.",
+  ],
+  [
+    "What is the fee structure at UPES?",
+    "Fees vary according to the programme, course structure and admission cycle. The table above shows indicative total fees for major programmes. For exact programme-wise fee details, connect with an admission counsellor for the latest information.",
+  ],
+  [
+    "How can I get UPES admission counselling?",
+    "Submit your details through the enquiry form on this page. An Admission Desk counsellor can then guide you regarding programmes, eligibility, the admission process, fees and available scholarship opportunities — at zero cost.",
+  ],
+  [
+    "Can I get help choosing the right UPES programme?",
+    "Yes. Admission counselling helps students understand different programme options and choose a course based on academic background, interests and career goals.",
+  ],
+];
+
 export default function UpesPage() {
   return (
-     <>
-    <main className="upes-root">
-  <Header />
+    <>
+      <Header />
+      <main className="upes-root">
+        {/* ================= HERO + TRUST NOTICE + ENQUIRE FORM ================= */}
+        <section className="upes-hero">
+          <div className="upes-container">
+            <div className="upes-breadcrumb">
+              Admission Desk / Universities / UPES Dehradun
+            </div>
 
-  {/* HERO SECTION */}
-  <section className="upes-hero">
-    <div className="upes-container">
-      <div className="upes-breadcrumb">
-        Admission Desk / Universities / UPES Dehradun
-      </div>
+            <div className="upes-hero-inner">
+              {/* LEFT — headline, trust notice, CTAs */}
+              <div className="upes-hero-content">
+                <span className="upes-hero-eyebrow">
+                  <span className="upes-badge-dot" aria-hidden /> Admissions Open
+                  2027–28
+                </span>
 
-      <div className="upes-hero-inner">
-        <div className="upes-hero-content">
-          <span className="upes-hero-eyebrow">
-            UPES Dehradun
-          </span>
+                <h1 className="upes-hero-title">
+                  India&apos;s AI-First{" "}
+                  <span className="upes-hero-accent">University</span>
+                </h1>
 
-          <h1 className="upes-hero-title">
-            Build Your
-            <br />
-            Future at{" "}
-            <span className="upes-hero-accent">UPES</span>
-          </h1>
+                <p className="upes-hero-sub">
+                  Study at UPES Dehradun — 100+ AI-integrated programmes with
+                  dedicated mentoring and career support. QS #1 in Academic
+                  Reputation · NIRF #45 in India · ₹1.3 Cr highest package.
+                </p>
 
-          <p className="upes-hero-sub">
-            Explore industry-focused undergraduate and postgraduate
-            programs at UPES and take the next step toward your career.
-          </p>
+                {/* FCP disclaimer — trust & partnership notice */}
+                <div className="upes-notice" role="note" aria-label="Disclaimer">
+                  <span className="upes-notice-icon" aria-hidden>
+                    i
+                  </span>
+                  <p>
+                    <strong>Trust &amp; Partnership Notice:</strong>{" "}
+                    AdmissionDesk is an authorised admission partner &amp;
+                    independent consultancy. This is not the official website of
+                    Graphic Era, UPES, or any listed university. Final admission
+                    is subject to official UPES eligibility criteria, merit list,
+                    documentation and seat availability.
+                  </p>
+                </div>
 
-          <div className="upes-hero-cta">
-            <a href="#apply" className="upes-btn-primary">
-              Apply Now
-            </a>
+                <p className="upes-hero-label">Admission Counselling Partner</p>
 
-            <a href="#programs" className="upes-btn-ghost">
-              Explore Programs
-            </a>
+                <div className="upes-hero-cta flex flex-wrap gap-3">
+                  <a href="#programmes" className="upes-btn-primary">
+                    Explore Programmes
+                  </a>
+                  <a href="#enquire" className="upes-btn-ghost">
+                    Enquire Now
+                  </a>
+                </div>
+              </div>
+
+              {/* RIGHT — inline enquiry form (anchor targets #enquire / #apply) */}
+              <div>
+                <span id="apply" aria-hidden />
+                <div className="upes-hero-form-card" id="enquire">
+                  <span className="upes-eyebrow-light">Enquire Now</span>
+                  <h2 className="upes-form-title" style={{ marginTop: "0.5rem" }}>
+                    Talk to a UPES Counsellor
+                  </h2>
+                  <p className="upes-form-kicker">
+                    Our advisor will call you shortly — programme, eligibility,
+                    fees and scholarships, explained on one call.
+                  </p>
+                  <p className="upes-form-required">
+                    Fields marked * are required. Your details are 100%
+                    confidential.
+                  </p>
+
+                  <div style={{ marginTop: "1.3rem" }}>
+                    <Suspense fallback={null}>
+                      <ThemedLeadForm
+                        university="UPES"
+                        buttonLabel="Submit Now"
+                        successText="Thank you! Our admissions counsellor for UPES Dehradun will contact you within 24 hours."
+                        classes={{
+                          form: "space-y-4",
+                          field: "block",
+                          label: "field-label",
+                          select: "field-select",
+                          button:
+                            "upes-btn-primary w-full py-3.5 text-base border-0 cursor-pointer",
+                          consent: "flex gap-3 items-start text-sm",
+                          error: "field-error",
+                          success: "p-5 rounded-lg",
+                          successTitle: "font-semibold text-lg",
+                        }}
+                      />
+                    </Suspense>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div className="upes-hero-card">
-          <span className="upes-hero-card-eyebrow">
-            Admissions 2027
-          </span>
-
-          <h2 className="upes-hero-card-title">
-            Get Admission Guidance
-          </h2>
-
-          <p className="upes-hero-card-line">
-            Talk to our admission counsellors and get help choosing
-            the right UPES program.
-          </p>
-
-          <a href="#apply" className="upes-hero-card-cta">
-            Get Counselling →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-            {/* QUICK STATS */}
-      <section className="upes-section upes-section-gray">
-        <div className="upes-container">
-          <div className="upes-stats-card">
-            <div className="upes-stat">
-              <div className="upes-stat-value">2003</div>
-              <div className="upes-stat-label">
-                Year Established
-              </div>
+        {/* ================= NIRF RANKINGS STRIP ================= */}
+        <section
+          className="upes-section upes-section-gray"
+          style={{ paddingTop: "3.5rem", paddingBottom: "3.5rem" }}
+          aria-label="NIRF rankings"
+        >
+          <div className="upes-container">
+            <div style={{ textAlign: "center", marginBottom: "1.8rem" }}>
+              <span className="upes-eyebrow-light">
+                Rankings &amp; Recognition
+              </span>
+              <p
+                className="upes-body"
+                style={{ marginTop: "0.5rem", fontSize: "0.95rem" }}
+              >
+                NIRF Rankings — Government of India
+              </p>
             </div>
 
-            <div className="upes-stat">
-              <div className="upes-stat-value">19K+</div>
-              <div className="upes-stat-label">
-                Students
-              </div>
-            </div>
-
-            <div className="upes-stat">
-              <div className="upes-stat-value">100+</div>
-              <div className="upes-stat-label">
-                Programs
-              </div>
-            </div>
-
-            <div className="upes-stat">
-              <div className="upes-stat-value">150+</div>
-              <div className="upes-stat-label">
-                Specialisations
-              </div>
+            <div className="upes-ranks">
+              {RANKS.map((r) => (
+                <div key={r.label} className="upes-rank">
+                  <div
+                    className={`upes-rank-val${r.small ? " upes-rank-val--sm" : ""}`}
+                  >
+                    {r.val}
+                  </div>
+                  <div className="upes-rank-label">{r.label}</div>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ABOUT UPES */}
-      <section
-        id="about"
-        className="upes-section upes-section-white"
-      >
-        <div className="upes-container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "3rem",
-              alignItems: "center",
-            }}
-          >
-            {/* IMAGE */}
-            <div className="upes-section-img">
-              <img
-                src="/colleges/upes/campus.jpg"
-                alt="UPES Dehradun campus"
-                className="upes-img-fill"
-              />
-            </div>
-
-            {/* CONTENT */}
-            <div>
-              <div className="upes-eyebrow-light">
-                About UPES
-              </div>
-
+        {/* ================= THE UPES EDGE ================= */}
+        <section id="edge" className="upes-section upes-section-white">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
+              <span className="upes-eyebrow-light">Why UPES</span>
               <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
-                A Future-Focused University in Dehradun
+                The UPES Edge
               </h2>
-
-              <p
-                className="upes-body"
-                style={{ marginTop: "1.4rem" }}
-              >
-                UPES is a multidisciplinary private university in
-                Dehradun, Uttarakhand, established through the UPES
-                Act, 2003. The university offers undergraduate,
-                postgraduate and doctoral programs across multiple
-                academic disciplines.
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                Experience immersive learning at India&apos;s AI-First University
+                in the Himalayan foothills of Dehradun — cutting-edge
+                technology, flexible interdisciplinary pathways and a
+                career-first approach.
               </p>
+            </div>
 
-              <p
-                className="upes-body"
-                style={{ marginTop: "1rem" }}
-              >
-                With a strong focus on industry-oriented education,
-                interdisciplinary learning and career development,
-                UPES provides students with opportunities to build
-                specialised knowledge and practical skills for
-                evolving career paths.
-              </p>
+            <div className="upes-edge-grid">
+              <div className="upes-edge-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/colleges/upes/campus.jpg"
+                  alt="UPES Dehradun foothills campus"
+                />
+                <div className="upes-edge-cap">Foothills Campus · Dehradun</div>
+              </div>
+              <div className="upes-edge-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/colleges/upes/lab.jpg"
+                  alt="Classroom and labs at UPES"
+                />
+                <div className="upes-edge-cap">Classrooms in the Hills</div>
+              </div>
+              <div className="upes-edge-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/colleges/upes/code.jpg"
+                  alt="AI-integrated learning at UPES"
+                />
+                <div className="upes-edge-cap">AI-Integrated Labs</div>
+              </div>
+            </div>
 
-              <ul
-                className="upes-bullets"
-                style={{ marginTop: "1.5rem" }}
-              >
-                <li>
-                  Industry-focused academic programs
-                </li>
-
-                <li>
-                  Seven academic schools across diverse disciplines
-                </li>
-
-                <li>
-                  Two major campuses in Dehradun — Bidholi and Kandoli
-                </li>
-
-                <li>
-                  Opportunities for interdisciplinary learning and
-                  global exposure
-                </li>
-              </ul>
-
-              <a
-                href="#programs"
-                className="upes-btn-primary"
-                style={{
-                  display: "inline-block",
-                  marginTop: "1.5rem",
-                }}
-              >
-                Explore Programs
-              </a>
+            <div className="upes-edge-stats">
+              <div className="upes-edge-stat">
+                <b>240+</b>
+                <span>Start-ups incubated at the Runway Incubator</span>
+              </div>
+              <div className="upes-edge-stat">
+                <b>70+</b>
+                <span>Global alliances across 30+ countries</span>
+              </div>
+              <div className="upes-edge-stat">
+                <b>School for Life</b>
+                <span>Holistic development framework for every student</span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-            {/* =========================
-          WHY CHOOSE UPES
-      ========================== */}
-      <section
-        id="why-upes"
-        className="upes-section upes-section-gray"
-      >
-        <div className="upes-container">
+        </section>
 
-          {/* SECTION HEADING */}
-          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 3rem" }}>
-            <div className="upes-eyebrow-light">
-              WHY CHOOSE UPES
+        {/* ================= PROGRAMME COMPARISON TABLE ================= */}
+        <section id="programmes" className="upes-section upes-section-gray">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 2.5rem" }}>
+              <span className="upes-eyebrow-light">Specialisations</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                100+ AI-Integrated Programmes
+              </h2>
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                Compare courses, indicative fees and eligibility across UPES
+                schools — engineering, business, law, design, health sciences
+                and more.
+              </p>
             </div>
 
-            <h2
-              className="upes-h2"
-              style={{ marginTop: "0.6rem" }}
-            >
-              Why Choose UPES for Higher Education?
-            </h2>
+            <div className="upes-table-wrap">
+              <table className="upes-fee-table upes-prog-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Total Fees</th>
+                    <th>Eligibility</th>
+                    <th>Application Date</th>
+                    <th style={{ textAlign: "right" }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PROGRAM_ROWS.map(([name, sub, fees, elig, session]) => (
+                    <tr key={name}>
+                      <td>
+                        <span className="upes-course-name">{name}</span>
+                        <span className="upes-course-sub">{sub}</span>
+                      </td>
+                      <td>{fees}</td>
+                      <td>{elig}</td>
+                      <td>{session}</td>
+                      <td>
+                        <a href="#enquire" className="upes-table-btn">
+                          Enquire Now
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-            <p
-              className="upes-body"
-              style={{ marginTop: "1rem" }}
-            >
-              UPES combines industry-focused education, specialised
-              programs and practical learning to help students prepare
-              for the changing demands of the professional world.
+            <p className="upes-fee-foot" style={{ marginTop: "1.1rem" }}>
+              Fees are indicative total programme fees and may vary by
+              specialisation and applicable scholarship. Confirm current fees
+              with a counsellor before applying.
             </p>
           </div>
+        </section>
 
-
-          {/* WHY UPES CARDS */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "1.5rem",
-            }}
-          >
-
-            {/* CARD 1 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-                
-              </div>
-
-              <h3 className="upes-feature-title">
-                Industry-Focused Education
-              </h3>
-
-              <p className="upes-feature-text">
-                Learn through programs designed around industry
-                requirements, practical skills and emerging career
-                opportunities.
+        {/* ================= COURSE-WISE ELIGIBILITY & FEES ================= */}
+        <section className="upes-section upes-section-white">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
+              <span className="upes-eyebrow-light">Admission Requirements</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                Detailed Course-wise Eligibility &amp; Fee Details
+              </h2>
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                Review the academic criteria, specialisations and career
+                pathways for the major programmes offered at UPES Dehradun.
               </p>
             </div>
 
-
-            {/* CARD 2 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-               
-              </div>
-
-              <h3 className="upes-feature-title">
-                Diverse Programs
-              </h3>
-
-              <p className="upes-feature-text">
-                Choose from a wide range of undergraduate,
-                postgraduate and doctoral programs across multiple
-                academic disciplines.
-              </p>
+            <div className="upes-course-grid">
+              {COURSE_CARDS.map((c) => (
+                <article key={c.title} className="upes-course-card">
+                  <h3 className="upes-course-title">{c.title}</h3>
+                  <p className="upes-course-desc">{c.desc}</p>
+                  <div className="upes-meta">
+                    <div className="upes-meta-row">
+                      <b>Eligibility</b>
+                      <span>{c.eligibility}</span>
+                    </div>
+                    <div className="upes-meta-row">
+                      <b>Duration</b>
+                      <span>{c.duration}</span>
+                    </div>
+                    <div className="upes-meta-row">
+                      <b>Fees</b>
+                      <span>{c.fee}</span>
+                    </div>
+                  </div>
+                  <a href="#enquire" className="upes-course-link">
+                    Enquire about {c.title.split(" ")[0]} →
+                  </a>
+                </article>
+              ))}
             </div>
-
-
-            {/* CARD 3 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-                
-              </div>
-
-              <h3 className="upes-feature-title">
-                Practical Learning
-              </h3>
-
-              <p className="upes-feature-text">
-                Develop practical knowledge through projects,
-                experiential learning and opportunities to apply
-                classroom concepts.
-              </p>
-            </div>
-
-
-            {/* CARD 4 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-                
-              </div>
-
-              <h3 className="upes-feature-title">
-                Global Exposure
-              </h3>
-
-              <p className="upes-feature-text">
-                Gain exposure to global perspectives and
-                opportunities that can support your academic and
-                professional growth.
-              </p>
-            </div>
-
-
-            {/* CARD 5 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-                
-              </div>
-
-              <h3 className="upes-feature-title">
-                Modern Campus
-              </h3>
-
-              <p className="upes-feature-text">
-                Study in a university environment designed to
-                support learning, collaboration, innovation and
-                student development.
-              </p>
-            </div>
-
-
-            {/* CARD 6 */}
-            <div className="upes-feature-card">
-              <div className="upes-feature-icon">
-                
-              </div>
-
-              <h3 className="upes-feature-title">
-                Career-Focused Approach
-              </h3>
-
-              <p className="upes-feature-text">
-                Build relevant skills and knowledge with a focus on
-                career readiness and long-term professional growth.
-              </p>
-            </div>
-
           </div>
-        </div>
-      </section>
+        </section>
 
-
-      {/* =========================
-          UPES PROGRAMS
-      ========================== */}
-      <section
-        id="programs"
-        className="upes-section upes-section-white"
-      >
-        <div className="upes-container">
-
-          {/* SECTION HEADING */}
-          <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 3rem" }}>
-            <div className="upes-eyebrow-light">
-              UPES PROGRAMS
+        {/* ================= ACCEPTED ENTRANCE EXAMS ================= */}
+        <section className="upes-section upes-section-gray">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
+              <span className="upes-eyebrow-light">Admission Criteria</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                Accepted Entrance Exams &amp; Criteria
+              </h2>
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                UPES Dehradun uses national-level exam scores and academic merit
+                to evaluate candidates fairly.
+              </p>
             </div>
 
-            <h2
-              className="upes-h2"
-              style={{ marginTop: "0.6rem" }}
-            >
-              Explore Programs at UPES
-            </h2>
+            <div className="upes-exam-grid">
+              <div className="upes-exam-card">
+                <span className="upes-exam-tag">National Level</span>
+                <h3 className="upes-exam-title">JEE Main</h3>
+                <p className="upes-exam-text">
+                  Accepted for B.Tech admissions. A strong percentile also
+                  unlocks premium merit-based scholarships at UPES.
+                </p>
+              </div>
 
+              <div className="upes-exam-card">
+                <span className="upes-exam-tag">National Level</span>
+                <h3 className="upes-exam-title">CUET (UG)</h3>
+                <p className="upes-exam-text">
+                  Accepted for undergraduate admissions across BBA, BCA, B.Com
+                  and B.Sc streams alongside board-merit criteria.
+                </p>
+              </div>
+
+              <div className="upes-exam-card">
+                <span className="upes-exam-tag">National Level</span>
+                <h3 className="upes-exam-title">CAT / MAT / CMAT</h3>
+                <p className="upes-exam-text">
+                  Accepted for MBA admissions, followed by interview rounds for
+                  shortlisted candidates.
+                </p>
+              </div>
+
+              <div className="upes-exam-card upes-exam-wide">
+                <span className="upes-exam-tag upes-exam-tag--alt">
+                  Institutional Tests
+                </span>
+                <h3 className="upes-exam-title">
+                  UPESEAT / UPESMET / ULSAT 2027
+                </h3>
+                <p className="upes-exam-text">
+                  UPES conducts its own online entrance tests for technical,
+                  management and law courses — and performance in these tests
+                  drives scholarship tiers.
+                </p>
+                <ul className="upes-exam-list">
+                  <li>
+                    <b>Mode</b>
+                    Online proctored / computer-based test
+                  </li>
+                  <li>
+                    <b>Pattern</b>
+                    Objective-type MCQs
+                  </li>
+                  <li>
+                    <b>Scholarship Link</b>
+                    Test performance decides your scholarship slab
+                  </li>
+                </ul>
+                <a href="#enquire" className="upes-exam-cta">
+                  Enquire about test registration →
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SCHOLARSHIPS ================= */}
+        <section className="upes-section upes-section-white">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
+              <span className="upes-eyebrow-light">Financial Aid</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                Scholarships &amp; Fee Concessions
+              </h2>
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                UPES rewards academic excellence and supports diverse learning
+                communities through extensive scholarship schemes.
+              </p>
+            </div>
+
+            <div className="upes-scholar-grid">
+              {SCHOLARSHIPS.map((s) => (
+                <div key={s.title} className="upes-scholar-card">
+                  <h3 className="upes-scholar-title">{s.title}</h3>
+                  <span className="upes-scholar-badge">{s.badge}</span>
+                  <p className="upes-scholar-note" style={{ marginTop: "0.6rem" }}>
+                    {s.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="upes-notice-box">
+              <strong>Important notice on scholarships:</strong> All concessions
+              apply strictly to the tuition fee component (excluding hostel,
+              examination and development charges). Scholarships are
+              non-stackable at entry — the single highest eligible benefit is
+              awarded. Renewal in later years requires maintaining a minimum 8.5
+              CGPA with zero backlogs and 75% attendance, and final sanction is
+              subject to original document verification at the UPES admissions
+              office.
+            </div>
+
+            <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
+              <a href="#enquire" className="upes-btn-primary">
+                Get Exact Fee &amp; Scholarship Details
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PLACEMENTS + BRANDS ================= */}
+        <section className="upes-section upes-section-gray">
+          <div className="upes-container">
+            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
+              <span className="upes-eyebrow-light">Career &amp; Placements</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                Placement Milestones
+              </h2>
+              <p className="upes-body" style={{ marginTop: "1rem" }}>
+                Career-oriented programmes, practical learning and industry
+                connections that prepare students for top global organisations.
+              </p>
+            </div>
+
+            <div className="upes-metrics">
+              <div className="upes-metric">
+                <div className="upes-metric-val">₹1.3 Cr.</div>
+                <div className="upes-metric-label">Highest Package Secured</div>
+              </div>
+              <div className="upes-metric">
+                <div className="upes-metric-val">₹17.4 LPA</div>
+                <div className="upes-metric-label">
+                  Top 10% Average Package
+                </div>
+              </div>
+              <div className="upes-metric">
+                <div className="upes-metric-val">1,500+</div>
+                <div className="upes-metric-label">
+                  Faculty from IITs &amp; Ivy League
+                </div>
+              </div>
+              <div className="upes-metric">
+                <div className="upes-metric-val">60,000+</div>
+                <div className="upes-metric-label">Strong UPES Community</div>
+              </div>
+            </div>
+
+            <div style={{ textAlign: "center", marginTop: "3.5rem" }}>
+              <span className="upes-eyebrow-light">Partners</span>
+              <h2 className="upes-h2" style={{ marginTop: "0.6rem" }}>
+                Hired by Top Global Brands
+              </h2>
+            </div>
+
+            <div className="upes-brands" aria-hidden>
+              <div className="upes-brands-track">
+                {[...BRANDS, ...BRANDS].map((b, i) => (
+                  <span key={`${b}-${i}`} className="upes-brand-chip">
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p
+              className="upes-fee-foot"
+              style={{ marginTop: "1.2rem", textAlign: "center" }}
+            >
+              Brands that have recruited UPES graduates, as published by the
+              university. Outcomes vary by programme and individual candidate.
+            </p>
+
+            <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
+              <a href="#enquire" className="upes-btn-primary">
+                Get UPES Admission Guidance
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= FAQS ================= */}
+        <section id="faqs" className="upes-section upes-section-white">
+          <div className="upes-container">
+            <span className="upes-eyebrow-light">
+              Frequently Asked Questions
+            </span>
+            <h2 className="upes-h2" style={{ marginTop: "0.5rem" }}>
+              Common Queries
+            </h2>
             <p
               className="upes-body"
-              style={{ marginTop: "1rem" }}
+              style={{ maxWidth: "720px", marginTop: "1rem" }}
             >
-              Explore undergraduate and postgraduate programs offered
-              across different academic disciplines at UPES.
+              Answers to common questions about UPES programmes, admissions,
+              eligibility, fees, scholarships and counselling.
             </p>
+
+            <div className="upes-faqs" style={{ marginTop: "2rem" }}>
+              {FAQS.map(([q, a], i) => (
+                <details key={q} className="upes-faq" open={i === 0}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+
+            <div style={{ marginTop: "2.5rem", textAlign: "center" }}>
+              <a href="#enquire" className="upes-btn-primary">
+                Get UPES Admission Guidance
+              </a>
+            </div>
           </div>
+        </section>
+      </main>
 
+      <HomeLeadPopup university="UPES" />
 
-          {/* PROGRAM CARDS */}
-          <div className="upes-program-grid">
-
-            {/* ENGINEERING */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                01
-              </div>
-
-              <h3 className="upes-program-title">
-                Engineering & Technology
-              </h3>
-
-              <p className="upes-program-text">
-                Explore technology-driven programs designed to
-                develop engineering knowledge, technical skills and
-                problem-solving abilities.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-
-            {/* MANAGEMENT */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                02
-              </div>
-
-              <h3 className="upes-program-title">
-                Business & Management
-              </h3>
-
-              <p className="upes-program-text">
-                Build business knowledge and leadership skills through
-                management-focused undergraduate and postgraduate
-                programs.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-
-            {/* COMPUTER SCIENCE */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                03
-              </div>
-
-              <h3 className="upes-program-title">
-                Computer Science & IT
-              </h3>
-
-              <p className="upes-program-text">
-                Develop expertise in computing, software,
-                data-driven technologies and emerging digital
-                fields.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-
-            {/* DESIGN */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                04
-              </div>
-
-              <h3 className="upes-program-title">
-                Design
-              </h3>
-
-              <p className="upes-program-text">
-                Explore creative and design-focused education with
-                opportunities to develop visual, creative and
-                industry-relevant skills.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-
-            {/* LAW */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                05
-              </div>
-
-              <h3 className="upes-program-title">
-                Law
-              </h3>
-
-              <p className="upes-program-text">
-                Develop a strong foundation in legal studies with
-                programs focused on contemporary legal and
-                professional requirements.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-
-            {/* LIBERAL STUDIES */}
-            <div className="upes-program-card">
-              <div className="upes-program-number">
-                06
-              </div>
-
-              <h3 className="upes-program-title">
-                Liberal Studies
-              </h3>
-
-              <p className="upes-program-text">
-                Build interdisciplinary knowledge and develop
-                communication, analytical and critical-thinking
-                skills.
-              </p>
-
-              <a
-                href="#apply"
-                className="upes-program-link"
-              >
-                View Programs →
-              </a>
-            </div>
-
-          </div>
-
-
-          {/* PROGRAM CTA */}
-          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-            <a
-              href="#apply"
-              className="upes-btn-primary"
-            >
-              Get Program & Admission Details
-            </a>
-          </div>
-
-        </div>
-      </section>
-      <section id="apply" className="upes-section upes-section-apply">
-  <div className="upes-container">
-    <div style={{ maxWidth: "560px", margin: "0 auto" }}>
-      <div className="upes-form-card">
-        <span className="upes-eyebrow-light">
-          ADMISSIONS OPEN
-        </span>
-
-        <h2 className="upes-form-title">
-          Talk to an Admissions Counsellor
-        </h2>
-
-        <p className="upes-form-sub">
-          Get personalised guidance on UPES programmes, eligibility,
-          admission process, fees and counselling.
-        </p>
-
-        <Suspense fallback={null}>
-          <ThemedLeadForm
-            university="UPES"
-            buttonLabel="Get Admission Details"
-            successText="An admissiondesk counsellor will reach out with UPES programme, eligibility, admission and counselling details."
-            classes={{
-              form: "space-y-4",
-              field: "block",
-              label: "field-label",
-              select: "field-select",
-              button:
-                "upes-btn-primary w-full py-3.5 text-base border-0 cursor-pointer",
-              consent: "flex gap-3 items-start text-sm",
-              error: "field-error",
-              success: "p-5 rounded-lg",
-              successTitle: "font-semibold text-lg",
-            }}
-          />
-        </Suspense>
-      </div>
-    </div>
-  </div>
-</section>
-      <section id="schools" className="upes-section upes-section-white">
-  <div className="upes-container">
-    <span className="upes-eyebrow-light">EXPLORE UPES</span>
-
-    <h2 className="upes-h2">
-      Schools & Courses
-    </h2>
-
-    <p
-      className="upes-body"
-      style={{ maxWidth: "720px", marginTop: "1rem" }}
-    >
-      Explore diverse academic programmes across engineering, business,
-      computer science, design, law and other emerging fields at UPES.
-    </p>
-
-    <div className="upes-school-grid">
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Engineering
-        </h3>
-        <p className="upes-school-count">
-          Engineering & Technology programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Computer Science
-        </h3>
-        <p className="upes-school-count">
-          Computer Science & IT programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Business
-        </h3>
-        <p className="upes-school-count">
-          Business & Management programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Design
-        </h3>
-        <p className="upes-school-count">
-          Design & Creative programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Law
-        </h3>
-        <p className="upes-school-count">
-          Law & Legal Studies programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Liberal Studies
-        </h3>
-        <p className="upes-school-count">
-          Liberal Arts & Humanities programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Health Sciences
-        </h3>
-        <p className="upes-school-count">
-          Health & Life Sciences programmes
-        </p>
-      </div>
-
-      <div className="upes-school-card">
-        <h3 className="upes-school-name">
-          School of Modern Media
-        </h3>
-        <p className="upes-school-count">
-          Media, Communication & Journalism programmes
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-      <section id="fees" className="upes-section upes-section-gray">
-  <div className="upes-container">
-    <span className="upes-eyebrow-light">FEES & FINANCIAL SUPPORT</span>
-
-    <h2 className="upes-h2">
-      UPES Fee Structure
-    </h2>
-
-    <p
-      className="upes-body"
-      style={{ maxWidth: "720px", marginTop: "1rem" }}
-    >
-      UPES programme fees vary depending on the course, academic level
-      and specialisation. Get detailed fee information and admission
-      guidance for your preferred programme.
-    </p>
-
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr",
-        gap: "1.5rem",
-        marginTop: "2.5rem",
-      }}
-    >
-      {/* Undergraduate */}
-      <div className="upes-fee-card">
-        <h3 className="upes-fee-title">
-          Undergraduate Programmes
-        </h3>
-
-        <table className="upes-fee-table">
-          <thead>
-            <tr>
-              <th>Programme</th>
-              <th>Fee Details</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>Engineering & Technology</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Computer Science & IT</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Business & Management</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Design</td>
-              <td>Programme-wise</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p className="upes-fee-foot">
-          Fees may vary by programme, specialisation and academic year.
-          Contact an admission counsellor for the latest fee structure.
-        </p>
-      </div>
-
-      {/* Postgraduate */}
-      <div className="upes-fee-card">
-        <h3 className="upes-fee-title">
-          Postgraduate Programmes
-        </h3>
-
-        <table className="upes-fee-table">
-          <thead>
-            <tr>
-              <th>Programme</th>
-              <th>Fee Details</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>Engineering & Technology</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Computer Science & IT</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Business & Management</td>
-              <td>Programme-wise</td>
-            </tr>
-
-            <tr>
-              <td>Law & Legal Studies</td>
-              <td>Programme-wise</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p className="upes-fee-foot">
-          For exact programme-wise tuition and other applicable charges,
-          speak with an admission counsellor.
-        </p>
-      </div>
-    </div>
-
-    {/* Scholarships */}
-    <div style={{ marginTop: "4rem" }}>
-      <span className="upes-eyebrow-light">SCHOLARSHIPS</span>
-
-      <h2 className="upes-h2" style={{ marginTop: "0.5rem" }}>
-        Scholarships & Financial Support
-      </h2>
-
-      <p
-        className="upes-body"
-        style={{ maxWidth: "720px", marginTop: "1rem" }}
-      >
-        Eligible students may explore scholarship opportunities based
-        on academic performance, entrance examinations and other
-        applicable criteria.
-      </p>
-
-      <div className="upes-scholar-grid">
-        <div className="upes-scholar-card">
-          <h3 className="upes-scholar-title">
-            Academic Scholarships
-          </h3>
-
-          <p className="upes-scholar-note">
-            Scholarships may be available to students demonstrating
-            strong academic performance.
-          </p>
-        </div>
-
-        <div className="upes-scholar-card">
-          <h3 className="upes-scholar-title">
-            Entrance-Based Scholarships
-          </h3>
-
-          <p className="upes-scholar-note">
-            Eligible candidates may receive scholarship benefits based
-            on applicable entrance examination performance.
-          </p>
-        </div>
-
-        <div className="upes-scholar-card">
-          <h3 className="upes-scholar-title">
-            Merit-Based Support
-          </h3>
-
-          <p className="upes-scholar-note">
-            Merit-based opportunities may be available for qualifying
-            students across selected programmes.
-          </p>
-        </div>
-
-        <div className="upes-scholar-card">
-          <h3 className="upes-scholar-title">
-            Other Opportunities
-          </h3>
-
-          <p className="upes-scholar-note">
-            Additional scholarship or financial assistance options may
-            depend on programme and eligibility criteria.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    {/* CTA */}
-    <div
-      style={{
-        marginTop: "2.5rem",
-        textAlign: "center",
-      }}
-    >
-      <a href="#apply" className="upes-btn-primary">
-        Get Exact Fee & Scholarship Details
-      </a>
-    </div>
-  </div>
-</section>
-      <section id="placements" className="upes-section upes-section-white">
-  <div className="upes-container">
-    <span className="upes-eyebrow-light">
-      CAREER & PLACEMENTS
-    </span>
-
-    <h2 className="upes-h2">
-      Placements & Career Outcomes
-    </h2>
-
-    <p
-      className="upes-body"
-      style={{ maxWidth: "720px", marginTop: "1rem" }}
-    >
-      UPES focuses on preparing students for industry through
-      career-oriented programmes, practical learning and opportunities
-      to connect with organisations across different sectors.
-    </p>
-
-    <div className="upes-outcomes-grid">
-
-      <div className="upes-outcome-card">
-        <h3 className="upes-outcome-name">
-          Industry Exposure
-        </h3>
-
-        <p className="upes-outcome-line">
-          Practical Learning
-        </p>
-
-        <p className="upes-outcome-note">
-          Students get opportunities to develop practical knowledge
-          through projects, industry interaction and experiential
-          learning.
-        </p>
-      </div>
-
-      <div className="upes-outcome-card">
-        <h3 className="upes-outcome-name">
-          Career Preparation
-        </h3>
-
-        <p className="upes-outcome-line">
-          Professional Skills
-        </p>
-
-        <p className="upes-outcome-note">
-          Career-focused learning helps students build communication,
-          problem-solving and professional skills for the workplace.
-        </p>
-      </div>
-
-      <div className="upes-outcome-card">
-        <h3 className="upes-outcome-name">
-          Industry Connections
-        </h3>
-
-        <p className="upes-outcome-line">
-          Industry Interaction
-        </p>
-
-        <p className="upes-outcome-note">
-          Students can gain exposure to industry professionals and
-          organisations through events, interactions and career
-          activities.
-        </p>
-      </div>
-
-      <div className="upes-outcome-card">
-        <h3 className="upes-outcome-name">
-          Career Opportunities
-        </h3>
-
-        <p className="upes-outcome-line">
-          Diverse Career Paths
-        </p>
-
-        <p className="upes-outcome-note">
-          Students can explore career opportunities across multiple
-          industries depending on their programme, skills and
-          professional interests.
-        </p>
-      </div>
-
-    </div>
-
-    <div className="upes-placement-meta">
-      <div>
-        <strong className="upes-stat-value">
-          Industry
-        </strong>
-        <p className="upes-stat-label">
-          Focused Learning
-        </p>
-      </div>
-
-      <div>
-        <strong className="upes-stat-value">
-          Career
-        </strong>
-        <p className="upes-stat-label">
-          Development Support
-        </p>
-      </div>
-
-      <div>
-        <strong className="upes-stat-value">
-          Practical
-        </strong>
-        <p className="upes-stat-label">
-          Learning Experience
-        </p>
-      </div>
-
-      <div>
-        <strong className="upes-stat-value">
-          Global
-        </strong>
-        <p className="upes-stat-label">
-          Career Perspective
-        </p>
-      </div>
-    </div>
-
-    <div
-      style={{
-        marginTop: "2.5rem",
-        textAlign: "center",
-      }}
-    >
-      <a href="#apply" className="upes-btn-primary">
-        Get UPES Admission Guidance
-      </a>
-    </div>
-  </div>
-</section>
-      <section id="faqs" className="upes-section upes-section-gray">
-  <div className="upes-container">
-    <span className="upes-eyebrow-light">
-      FREQUENTLY ASKED QUESTIONS
-    </span>
-
-    <h2 className="upes-h2">
-      UPES FAQs
-    </h2>
-
-    <p
-      className="upes-body"
-      style={{ maxWidth: "720px", marginTop: "1rem" }}
-    >
-      Find answers to common questions about UPES programmes,
-      admissions, eligibility, fees, scholarships and counselling.
-    </p>
-
-    <div className="upes-faqs">
-
-      <details className="upes-faq">
-        <summary>
-          What programmes does UPES offer?
-        </summary>
-
-        <p>
-          UPES offers a wide range of undergraduate and postgraduate
-          programmes across areas such as engineering and technology,
-          computer science, business and management, design, law,
-          liberal studies and other emerging fields.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          How can I apply for admission to UPES?
-        </summary>
-
-        <p>
-          Students can explore the programme of their choice, check
-          the applicable eligibility requirements and follow the
-          admission process for that programme. You can also contact
-          an admission counsellor for personalised guidance.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          What are the eligibility criteria for UPES programmes?
-        </summary>
-
-        <p>
-          Eligibility requirements vary depending on the programme
-          and level of study. Students should check the specific
-          eligibility criteria applicable to their selected programme
-          before applying.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          Does UPES offer scholarships?
-        </summary>
-
-        <p>
-          Yes, scholarship opportunities may be available for
-          eligible students based on factors such as academic
-          performance, entrance performance and other applicable
-          criteria. Scholarship availability and requirements can
-          vary by programme and admission cycle.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          What is the fee structure at UPES?
-        </summary>
-
-        <p>
-          Fees vary according to the programme, course structure and
-          admission cycle. For exact programme-wise fee details,
-          students can connect with an admission counsellor for the
-          latest information.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          How can I get UPES admission counselling?
-        </summary>
-
-        <p>
-          You can submit your details through the admission enquiry
-          form on this page. An admission counsellor can then guide
-          you regarding programmes, eligibility, admission process,
-          fees and available scholarship opportunities.
-        </p>
-      </details>
-
-      <details className="upes-faq">
-        <summary>
-          Can I get help choosing the right UPES programme?
-        </summary>
-
-        <p>
-          Yes. Admission counselling can help students understand
-          different programme options and choose a course based on
-          their academic background, interests and career goals.
-        </p>
-      </details>
-
-    </div>
-
-    <div
-      style={{
-        marginTop: "2.5rem",
-        textAlign: "center",
-      }}
-    >
-      <a href="#apply" className="upes-btn-primary">
-        Get UPES Admission Guidance
-      </a>
-    </div>
-  </div>
-</section>
-    
-</main>
-
- <HomeLeadPopup university="UPES" />
+      {/* ================= FOOTER ================= */}
       <footer className="upes-footer">
-  <div className="upes-container">
+        <div className="upes-container">
+          <div className="grid md:grid-cols-12 gap-10">
+            <div className="md:col-span-7">
+              <p className="upes-footer-logo">admissiondesk</p>
+              <p className="upes-footer-tag">
+                ADMISSION GUIDANCE · UPES · 2027–28
+              </p>
+              <p className="upes-footer-line mt-4">
+                We provide admission guidance and counselling support for
+                students exploring undergraduate and postgraduate programmes at
+                UPES. Students who connect with admissiondesk receive admission
+                assistance, programme guidance, scholarship information and
+                zero-cost counselling.
+              </p>
+            </div>
 
-    <div className="grid md:grid-cols-12 gap-10">
+            <div className="md:col-span-5">
+              <p className="upes-footer-head">Speak to a Counsellor</p>
+              <p className="upes-footer-line mt-3">
+                <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>
+                  {SITE.phone}
+                </a>
+              </p>
+              <p className="upes-footer-line">
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </p>
+              <p className="upes-footer-line mt-3">
+                Dehradun, Uttarakhand
+              </p>
+              <p className="upes-footer-line">
+                Proprietor: {SITE.proprietor}
+              </p>
+            </div>
+          </div>
 
-      {/* ABOUT ADMISSION DESK */}
-      <div className="md:col-span-7">
-        <p className="upes-footer-logo">
-          admissiondesk
-        </p>
-
-        <p className="upes-footer-tag">
-          ADMISSION GUIDANCE · UPES · 2027–28
-        </p>
-
-        <p className="upes-footer-line mt-4">
-          We provide admission guidance and counselling support for
-          students exploring undergraduate and postgraduate programmes
-          at UPES. Students who connect with admissiondesk receive
-          admission assistance, programme guidance, scholarship
-          information and zero-cost counselling.
-        </p>
-      </div>
-
-      {/* CONTACT */}
-      <div className="md:col-span-5">
-        <p className="upes-footer-head">
-          Speak to a Counsellor
-        </p>
-
-        <p className="upes-footer-line mt-3">
-          <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>
-            {SITE.phone}
-          </a>
-        </p>
-
-        <p className="upes-footer-line">
-          <a href={`mailto:${SITE.email}`}>
-            {SITE.email}
-          </a>
-        </p>
-
-        <p className="upes-footer-line mt-3">
-          Dehradun, Uttarakhand
-        </p>
-
-        <p className="upes-footer-line">
-          Proprietor: {SITE.proprietor}
-        </p>
-      </div>
-
-    </div>
-
-    {/* FOOTER BAR */}
-    <div className="upes-footer-bar">
-
-      <p>
-        <strong>Disclaimer</strong>: Admission Desk is an independent
-        education counselling service. This page provides admission
-        information and application guidance for UPES.
-        We are not UPES and this is not its official website.
-      </p>
-
-      <p>
-        <strong>Data Consent &amp; Usage</strong>: By submitting the
-        form, you authorize the Admission Desk Counselor Team to
-        contact you via call, SMS, WhatsApp or email for admission
-        counselling.
-      </p>
-
-      <p>
-        UPES: University of Petroleum and Energy Studies ·
-        Dehradun, Uttarakhand
-      </p>
-
-      <p>
-        Udyam Registration Number: {SITE.udyamNumber}
-      </p>
-
-    </div>
-
-  </div>
-</footer>
-
-   </> 
+          <div className="upes-footer-bar">
+            <p>
+              <strong>Disclaimer</strong>: Admission Desk is an independent
+              education counselling service. This page provides admission
+              information and application guidance for UPES. We are not UPES and
+              this is not its official website.
+            </p>
+            <p>
+              <strong>Data Consent &amp; Usage</strong>: By submitting the form,
+              you authorize the Admission Desk Counselor Team to contact you via
+              call, SMS, WhatsApp or email for admission counselling.
+            </p>
+            <p>
+              UPES: University of Petroleum and Energy Studies · Dehradun,
+              Uttarakhand
+            </p>
+            <p>Udyam Registration Number: {SITE.udyamNumber}</p>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
