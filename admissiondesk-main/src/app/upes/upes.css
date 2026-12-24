@@ -2176,7 +2176,8 @@ body:has(.upes-root)::before {
   color: var(--upes-muted);
 }
 
-.upes-table-btn {
+/* Higher specificity than `.upes-root a { color: inherit }` so the label stays white */
+.upes-root a.upes-table-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
